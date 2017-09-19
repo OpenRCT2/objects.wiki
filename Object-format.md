@@ -1,6 +1,7 @@
 The fields and general structure could still change. Because of this, only an example is provided.
 Later on, proper documentation is desired. ([Like so, for example.](https://github.com/Microsoft/language-server-protocol/blob/master/protocol.md))
 
+```json
 {
     "id": "rct2.arrt1", <-- the bit after the dot is the DAT name
     "authors": [
@@ -119,3 +120,4 @@ Later on, proper documentation is desired. ([Like so, for example.](https://gith
         }
     }
 }
+```
