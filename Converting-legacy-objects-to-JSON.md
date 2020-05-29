@@ -12,3 +12,5 @@ This will dump the objects to the output folder, but without the images. For thi
 /path/to/openrct2 sprite exportalldat <DAT identifier> <output folder>
 ```
 This will dump the images to the specified output folder, and also output the relevant JSON code to use in the new object (including x and y offsets).
+
+A script to do all this for you is located here: https://github.com/Gymnasiast/RCT-PHP/blob/master/convertobjects (as of 29 May 2020, you will have to modify the DatToJSONconverter class to update the paths.)
