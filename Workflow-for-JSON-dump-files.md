@@ -38,5 +38,22 @@ This takes all files in the `dumps` folder, orders their entries by their respec
 
 ## Importing information from a dump file
 
+When a dump file has been changed, its changes can be automatically imported back into the object files. For example, for `nl-NL`:
+```
+$ ./language_load.py -l nl-NL -i nl-NL_dump.json
+```
+
+Python's JSON serialiser produces different output to our own. The decision was made not to reserialise all object files, so we have to work around this. The `language_clean_patch.py` script is designed to only keep lines related to differences in translation, and leaves out all other changes:
+
+```
+$ git diff > patch.diff
+$ git stash
+$ ./language_clean_patch.py -l nl-NL -p patch.diff | git apply
+$ git commit -m 'Updated object strings for nl-NL'
+```
+
+The workflow above produces a clean commit for all changes per language.
 
 ## Importing information from all dump files
+
+This is being worked on. For now, please refer to 'Importing information from a dump file'.
