@@ -18,6 +18,23 @@ This takes `ja-JP-all.json`, orders its entries by their `reference-name` keys, 
 
 ## Creating a dump file for all languages
 
+The same script, `language_dump.py`, can be used to create dump files for all languages:
+```
+$ mkdir dumps
+$ ./language_dump.py -a -t dumps
+```
+This will export one dump file for each supported languages to the `dumps` folder. The locale name will be used as filename, combined with a '.json' extension.
+
+As with any single dump file, the object keys will be ordered in filesystem order. We can employ `jq` to reorder them automatically as well:
+```
+$ mkdir dumps_sorted
+$ for f in dumps/*.json; do \
+    jq 'to_entries | sort_by(.value."reference-name") | from_entries' \
+      < $f \
+      > dumps_sorted/$(basename $f); \
+  done
+```
+This takes all files in the `dumps` folder, orders their entries by their respective `reference-name` keys, and outputs the ordered versions the `dumps_sorted` folder.
 
 ## Importing information from a dump file
 
