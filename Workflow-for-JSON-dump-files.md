@@ -4,7 +4,7 @@ The Localisation repository contains an [objects folder](https://github.com/Open
 
 A dump file for one particular language can be created by invoking `language_dump.py`, e.g.:
 ```
-$ ./language_dump.py \
+$ ./tools/scripts/language_dump.py \
     -l ja-JP \
     -d ja-JP-all.json
 ```
@@ -21,7 +21,7 @@ This takes `ja-JP-all.json`, orders its entries by their `reference-name` keys, 
 The same script, `language_dump.py`, can be used to create dump files for all languages:
 ```
 $ mkdir dumps
-$ ./language_dump.py -a -t dumps
+$ ./tools/scripts/language_dump.py -a -t dumps
 ```
 This will export one dump file for each supported languages to the `dumps` folder. The locale name will be used as filename, combined with a '.json' extension.
 
@@ -40,7 +40,7 @@ This takes all files in the `dumps` folder, orders their entries by their respec
 
 When a dump file has been changed, its changes can be automatically imported back into the object files. For example, for `nl-NL`:
 ```
-$ ./language_load.py -l nl-NL -i nl-NL_dump.json
+$ ./tools/scripts/language_load.py -l nl-NL -i nl-NL_dump.json
 ```
 
 Python's JSON serialiser produces different output to our own. The decision was made not to reserialise all object files, so we have to work around this. The `language_clean_patch.py` script is designed to only keep lines related to differences in translation, and leaves out all other changes:
@@ -48,7 +48,7 @@ Python's JSON serialiser produces different output to our own. The decision was 
 ```
 $ git diff > patch.diff
 $ git stash
-$ ./language_clean_patch.py -l nl-NL -p patch.diff | git apply
+$ ./tools/scripts/language_clean_patch.py -l nl-NL -p patch.diff | git apply
 $ git commit -m 'Updated object strings for nl-NL'
 ```
 
