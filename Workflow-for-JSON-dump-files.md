@@ -56,4 +56,11 @@ The workflow above produces a clean commit for all changes per language.
 
 ## Importing information from all dump files
 
-This is being worked on. For now, please refer to 'Importing information from a dump file'.
+On the objects repository, do:
+
+```bash
+node ./tools/scripts/update-localisation.js PATH_TO_LOCALISATION_REPO PATH_TO_OBJECTS_REPO
+node ./tools/scripts/prettify-object-json.js PATH_TO_OBJECTS_REPO
+# git commit will undo line ending changes if on Windows
+git commit -am "MSG"
+```
